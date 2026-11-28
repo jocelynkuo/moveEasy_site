@@ -260,16 +260,18 @@ function App() {
       aria-labelledby={historyOpen ? 'history-page-title' : undefined}
     >
       <Header onHome={goHome} onHistory={toggleHistory} historyOpen={historyOpen} historyControlRef={historyControlRef} />
-      {!historyOpen && <Progress step={step} setStep={setStep} />}
-      <main className={historyOpen ? 'history-modal-main' : ''}>
-        {historyOpen ? <History records={records} onResume={restoreRecord} onDelete={deleteRecord} onNew={resetWorkflow} /> : <>
+      {historyOpen ? <main className="history-modal-main">
+        <History records={records} onResume={restoreRecord} onDelete={deleteRecord} onNew={resetWorkflow} />
+      </main> : <div className="workflow-layout">
+        <Progress step={step} setStep={setStep} />
+        <main>
           {step === 0 && <RequestForm form={form} update={update} toggleSpecial={toggleSpecial} errors={errors} onNext={validate} />}
           {step === 1 && <Recommendations matches={matches} form={form} onEdit={() => setStep(0)} onSelect={makeMessage} />}
           {step === 2 && <Contact company={selectedCompany} message={message} setMessage={setMessage} copied={copied} onCopy={copyMessage} onBack={returnToRecommendations} onNext={() => setStep(3)} />}
           {step === 3 && <QuoteOrganizer quoteText={quoteText} setQuoteText={setQuoteText} activeExample={activeExample} setActiveExample={setActiveExample} parsed={parsed} setParsed={setParsed} quotes={quotes} onAnalyze={analyzeQuote} onSave={saveQuote} onDelete={deleteQuote} editingQuote={editingQuote} setEditingQuote={setEditingQuote} onCompare={() => setStep(4)} onBack={returnToRecommendations} />}
           {step === 4 && <Comparison quotes={quotes} setQuotes={setQuotes} onAdd={() => setStep(3)} onRestart={resetWorkflow} onBack={returnToRecommendations} />}
-        </>}
-      </main>
+        </main>
+      </div>}
       {!historyOpen && <Footer />}
     </div>
   );
@@ -284,13 +286,17 @@ function Header({ onHome, onHistory, historyOpen, historyControlRef }) {
 }
 
 function Progress({ step, setStep }) {
-  return <nav className="progress-wrap" aria-label="搬家詢價進度"><div className="progress">
+  return <aside className="workflow-sidebar" aria-label="搬家流程導覽">
+    <div className="workflow-heading"><strong>搬家流程</strong><span>目前進度　{step + 1} / {steps.length}</span></div>
+    <div className="workflow-progress-note"><Info size={15} aria-hidden="true"/><span>先填寫搬家需求，再查看適合的業者。</span></div>
+    <nav className="progress-wrap" aria-label="搬家詢價進度"><div className="progress">
     {steps.map((s, i) => { const Icon = s.icon; const done = i < step; return <React.Fragment key={s.label}>
-      <button className={`progress-step ${i === step ? 'active' : ''} ${done ? 'done' : ''}`} onClick={() => i < step && setStep(i)} disabled={i > step}>
+      <button className={`progress-step ${i === step ? 'active' : ''} ${done ? 'done' : ''}`} onClick={() => i < step && setStep(i)} disabled={i > step} aria-current={i === step ? 'step' : undefined}>
         <span className="step-dot">{done ? <Check size={16}/> : <Icon size={17}/>}</span><span className="step-name">{s.label}</span><span className="step-short">{s.short}</span>
       </button>{i < steps.length - 1 && <span className={`step-line ${i < step ? 'done' : ''}`} />}
     </React.Fragment>})}
-  </div></nav>;
+  </div></nav>
+  </aside>;
 }
 
 function PageIntro({ eyebrow, title, text, id }) { return <div className="page-intro"><span className="eyebrow">{eyebrow}</span><h1 id={id}>{title}</h1><p>{text}</p></div>; }
@@ -363,7 +369,7 @@ function FloorGroup({ title, floor, elevator, onFloor, onElevator }) { return <d
 
 function Recommendations({ matches, form, onEdit, onSelect }) {
   return <section className="container">
-    <BackControl onClick={onEdit}>回到上一頁</BackControl>
+    <BackControl onClick={onEdit}>修改搬家需求</BackControl>
     <PageIntro eyebrow="STEP 2 / 5" title={`找到 ${matches.length} 家符合條件的業者`} text="以下依服務區域、搬家規模與特殊需求篩選；推薦不代表品質認證。" />
     <div className="summary-bar"><div><MapPin size={17}/><span>{form.fromCity}{form.fromDistrict}</span><ChevronRight size={15}/><span>{form.toCity}{form.toDistrict}</span></div><div><CalendarDays size={17}/>{form.date}</div><div><Box size={17}/>{form.size}・約 {form.boxes} 箱</div><button onClick={onEdit}><Edit3 size={15}/> 修改需求</button></div>
     {matches.length ? <div className="company-grid">{matches.map((c, i) => <article className="company-card" key={c.id}>
