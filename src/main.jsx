@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   ArrowLeft, ArrowRight, Box, Building2, CalendarDays, Check, CheckCircle2,
   ChevronRight, Clipboard, Clock3, Edit3, ExternalLink, FileText, Home,
-  Info, LineChart, MapPin, MessageCircle, PackageCheck, Phone, Plus,
+  Info, LineChart, MapPin, MessageCircle, Phone, Plus,
   ShieldCheck, Sparkles, Star, Trash2, Truck, Upload, X
 } from './icons.jsx';
 import './styles.css';
@@ -21,21 +21,94 @@ const companies = [
   {
     id: 'orange', name: '橘子搬家', initials: '橘', color: '#f47b4d', rating: '4.9', jobs: '328',
     desc: '專注台北、新北小型搬家與租屋族需求，提供紙箱租借與基本家具防護。',
-    areas: ['台北市', '新北市'], types: ['套房搬家', '小家庭'], services: ['大型家具', '紙箱租借'],
+    areas: ['台北市', '新北市'], types: ['套房搬家', '小家庭'], services: ['大型家具', '易碎物品', '無電梯搬運', '紙箱租借'],
     phone: '02-2345-6789', line: '@orange-moving', response: '約 10 分鐘回覆'
   },
   {
     id: 'ant', name: '螞蟻快搬', initials: '蟻', color: '#2f6672', rating: '4.8', jobs: '216',
     desc: '彈性快速的小型搬運團隊，擅長窄巷、公寓無電梯與少量急件。',
-    areas: ['台北市', '新北市', '桃園市'], types: ['套房搬家', '少量搬運'], services: ['無電梯搬運', '大型家具'],
+    areas: ['台北市', '新北市', '桃園市'], types: ['套房搬家', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運'],
     phone: '02-2766-3018', line: '@antgo', response: '約 30 分鐘回覆'
   },
   {
     id: 'good', name: '好日子搬運', initials: '好', color: '#d4a64f', rating: '4.7', jobs: '184',
     desc: '重視物品包裝與溝通，適合在意家具保護及週末搬家的使用者。',
-    areas: ['台北市', '新北市'], types: ['套房搬家', '小家庭'], services: ['大型家具', '易碎物品'],
+    areas: ['台北市', '新北市'], types: ['套房搬家', '小家庭'], services: ['大型家具', '易碎物品', '無電梯搬運'],
     phone: '', line: '@gooddaymove', response: '約 1 小時回覆'
-  }
+  },
+  {
+    id: 'mock-01', name: '北城小樹搬家（模擬）', initials: '北', color: '#5b8191', rating: '4.8', jobs: '126',
+    desc: '熟悉台北市與桃園市住宅搬運，提供家具防護與搬運前確認。',
+    areas: ['台北市', '桃園市'], types: ['小家庭', '套房搬家'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具防護'],
+    phone: '02-XXXX-0001', line: '@demo-moving-01', response: '約 20 分鐘回覆'
+  },
+  {
+    id: 'mock-02', name: '桃台安心搬運（模擬）', initials: '安', color: '#7b8e62', rating: '4.7', jobs: '98',
+    desc: '安排台北至桃園的市區搬運，重視物品清點與到府溝通。',
+    areas: ['台北市', '桃園市'], types: ['套房搬家', '小家庭'], services: ['大型家具', '易碎物品', '無電梯搬運', '紙箱租借'],
+    phone: '02-XXXX-0002', line: '@demo-moving-02', response: '約 30 分鐘回覆'
+  },
+  {
+    id: 'mock-03', name: '橙光跨城搬家（模擬）', initials: '橙', color: '#d98459', rating: '4.9', jobs: '214',
+    desc: '提供台北市、桃園市往返搬運，出車前會再次核對物品清單。',
+    areas: ['台北市', '桃園市'], types: ['小家庭', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具拆裝'],
+    phone: '02-XXXX-0003', line: '@demo-moving-03', response: '約 15 分鐘回覆'
+  },
+  {
+    id: 'mock-04', name: '青禾居家搬運（模擬）', initials: '青', color: '#568b78', rating: '4.6', jobs: '83',
+    desc: '協助台北到桃園的家庭與租屋搬遷，提供搬運動線提醒。',
+    areas: ['台北市', '桃園市'], types: ['小家庭', '套房搬家'], services: ['大型家具', '易碎物品', '無電梯搬運', '假日搬運'],
+    phone: '02-XXXX-0004', line: '@demo-moving-04', response: '約 45 分鐘回覆'
+  },
+  {
+    id: 'mock-05', name: '晴日好厝搬家（模擬）', initials: '晴', color: '#c98c4c', rating: '4.8', jobs: '157',
+    desc: '承接台北市與桃園市搬運，適合需要整理與分批裝車的家庭。',
+    areas: ['台北市', '桃園市'], types: ['小家庭', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '紙箱租借'],
+    phone: '02-XXXX-0005', line: '@demo-moving-05', response: '約 25 分鐘回覆'
+  },
+  {
+    id: 'mock-06', name: '路路順搬運（模擬）', initials: '順', color: '#6b7fa3', rating: '4.5', jobs: '72',
+    desc: '提供台北到桃園的定時搬運服務，協助確認樓層與停車條件。',
+    areas: ['台北市', '桃園市'], types: ['套房搬家', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '短程搬運'],
+    phone: '02-XXXX-0006', line: '@demo-moving-06', response: '約 1 小時回覆'
+  },
+  {
+    id: 'mock-07', name: '好鄰居搬家隊（模擬）', initials: '鄰', color: '#aa755f', rating: '4.7', jobs: '143',
+    desc: '服務台北市與新北市住宅，搬運過程可依現場空間調整動線。',
+    areas: ['台北市', '新北市'], types: ['小家庭', '套房搬家'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具防護'],
+    phone: '02-XXXX-0007', line: '@demo-moving-07', response: '約 35 分鐘回覆'
+  },
+  {
+    id: 'mock-08', name: '新程居家物流（模擬）', initials: '程', color: '#718f9d', rating: '4.9', jobs: '238',
+    desc: '安排台北至新北搬運時段，提供搬運前後的物品核對提醒。',
+    areas: ['台北市', '新北市'], types: ['小家庭', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具拆裝'],
+    phone: '02-XXXX-0008', line: '@demo-moving-08', response: '約 10 分鐘回覆'
+  },
+  {
+    id: 'mock-09', name: '棉花糖搬運（模擬）', initials: '棉', color: '#b5798d', rating: '4.6', jobs: '91',
+    desc: '服務台北市到新北市小型搬遷，重視易碎物品的分類與固定。',
+    areas: ['台北市', '新北市'], types: ['套房搬家', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '紙箱租借'],
+    phone: '02-XXXX-0009', line: '@demo-moving-09', response: '約 50 分鐘回覆'
+  },
+  {
+    id: 'mock-10', name: '雙城快手搬家（模擬）', initials: '雙', color: '#567b70', rating: '4.8', jobs: '176',
+    desc: '熟悉台北與新北常見住宅型態，提供家具拆裝與搬運協助。',
+    areas: ['台北市', '新北市'], types: ['小家庭', '套房搬家'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具拆裝'],
+    phone: '02-XXXX-0010', line: '@demo-moving-10', response: '約 20 分鐘回覆'
+  },
+  {
+    id: 'mock-11', name: '暖屋搬運工作室（模擬）', initials: '暖', color: '#c47c62', rating: '4.7', jobs: '119',
+    desc: '提供台北市與新北市搬家服務，適合需要仔細包裝的居家物品。',
+    areas: ['台北市', '新北市'], types: ['小家庭', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '家具防護'],
+    phone: '02-XXXX-0011', line: '@demo-moving-11', response: '約 40 分鐘回覆'
+  },
+  {
+    id: 'mock-12', name: '大路口搬家服務（模擬）', initials: '路', color: '#887aab', rating: '4.5', jobs: '68',
+    desc: '安排台北到新北的彈性搬運時段，出發前確認車輛與停靠資訊。',
+    areas: ['台北市', '新北市'], types: ['套房搬家', '少量搬運'], services: ['大型家具', '易碎物品', '無電梯搬運', '短程搬運'],
+    phone: '02-XXXX-0012', line: '@demo-moving-12', response: '約 1 小時回覆'
+  },
+
 ];
 
 const cityDistricts = {
@@ -46,7 +119,7 @@ const cityDistricts = {
 
 const initialForm = {
   date: '2026-12-12', fromCity: '台北市', fromDistrict: '大安區', toCity: '新北市',
-  toDistrict: '板橋區', size: '套房搬家', boxes: '10', items: '單人床墊、書桌、辦公椅、三層櫃',
+  toDistrict: '板橋區', boxes: '10', items: '單人床墊、書桌、辦公椅、三層櫃',
   fromFloor: '4', fromElevator: '無電梯', toFloor: '8', toElevator: '有電梯', special: ['大型家具'], note: ''
 };
 
@@ -128,7 +201,6 @@ function App() {
     if (!form.date) next.date = '請選擇搬家日期';
     if (!cityDistricts[form.fromCity]?.includes(form.fromDistrict)) next.from = form.fromDistrict ? '請選擇有效的搬出行政區' : '請選擇搬出行政區';
     if (!cityDistricts[form.toCity]?.includes(form.toDistrict)) next.to = form.toDistrict ? '請選擇有效的搬入行政區' : '請選擇搬入行政區';
-    if (!form.size) next.size = '請選擇搬家規模';
     if (!form.boxes && !form.items.trim()) next.items = '請至少填寫箱數或物品';
     setErrors(next);
     if (!Object.keys(next).length) {
@@ -149,7 +221,7 @@ function App() {
 
   const makeMessage = company => {
     const special = form.special.length ? form.special.join('、') : '無';
-    const text = `您好，我想詢問 ${form.date.replaceAll('-', '/')} 的搬家報價：\n\n・搬出：${form.fromCity}${form.fromDistrict}，${form.fromFloor || '未提供'} 樓（${form.fromElevator}）\n・搬入：${form.toCity}${form.toDistrict}，${form.toFloor || '未提供'} 樓（${form.toElevator}）\n・規模：${form.size}，約 ${form.boxes || '未提供'} 箱\n・主要物品：${form.items || '未提供'}\n・特殊需求：${special}${form.note ? `\n・備註：${form.note}` : ''}\n\n想請問預估總價、包含的服務與可能的額外費用，謝謝！`;
+    const text = `您好，我想詢問 ${form.date.replaceAll('-', '/')} 的搬家報價：\n\n・搬出：${form.fromCity}${form.fromDistrict}，${form.fromFloor || '未提供'} 樓（${form.fromElevator}）\n・搬入：${form.toCity}${form.toDistrict}，${form.toFloor || '未提供'} 樓（${form.toElevator}）\n・預估箱數：約 ${form.boxes || '未提供'} 箱\n・主要物品：${form.items || '未提供'}\n・特殊需求：${special}${form.note ? `\n・備註：${form.note}` : ''}\n\n想請問預估總價、包含的服務與可能的額外費用，謝謝！`;
     setSelectedCompany(company);
     if (selectedCompany?.id !== company.id || !message) setMessage(text);
     setStep(2); setCopied(false);
@@ -355,7 +427,6 @@ function RequestForm({ form, update, toggleSpecial, errors, onNext }) {
       </div>
       <hr />
       <div className="section-title"><span><Box /></span><div><h2>搬運內容</h2><p>概略估算即可，之後可以修改</p></div></div>
-      <Field label="搬家規模" required error={errors.size}><div className="choice-row">{['少量搬運', '套房搬家', '小家庭'].map(x => <button type="button" key={x} className={form.size === x ? 'selected' : ''} onClick={() => update('size', x)}><PackageCheck size={18}/>{x}</button>)}</div></Field>
       <div className="form-grid two"><Field label="預估箱數" required><div className="input-suffix"><input type="number" min="0" value={form.boxes} onChange={e => update('boxes', e.target.value)} /><span>箱</span></div></Field><Field label="主要家具與物品" required error={errors.items}><input value={form.items} onChange={e => update('items', e.target.value)} /></Field></div>
       <div className="floor-grid"><FloorGroup title="搬出地點" floor={form.fromFloor} elevator={form.fromElevator} onFloor={v => update('fromFloor', v)} onElevator={v => update('fromElevator', v)} /><FloorGroup title="搬入地點" floor={form.toFloor} elevator={form.toElevator} onFloor={v => update('toFloor', v)} onElevator={v => update('toElevator', v)} /></div>
       <Field label="特殊搬運需求（可複選）"><div className="chip-row">{['大型家具', '易碎物品', '無電梯搬運'].map(x => <button type="button" key={x} className={form.special.includes(x) ? 'chip active' : 'chip'} onClick={() => toggleSpecial(x)}>{form.special.includes(x) && <Check size={14}/>} {x}</button>)}</div></Field>
@@ -370,8 +441,8 @@ function FloorGroup({ title, floor, elevator, onFloor, onElevator }) { return <d
 function Recommendations({ matches, form, onEdit, onSelect }) {
   return <section className="container">
     <BackControl onClick={onEdit}>修改搬家需求</BackControl>
-    <PageIntro eyebrow="STEP 2 / 5" title={`找到 ${matches.length} 家符合條件的業者`} text="以下依服務區域、搬家規模與特殊需求篩選；推薦不代表品質認證。" />
-    <div className="summary-bar"><div><MapPin size={17}/><span>{form.fromCity}{form.fromDistrict}</span><ChevronRight size={15}/><span>{form.toCity}{form.toDistrict}</span></div><div><CalendarDays size={17}/>{form.date}</div><div><Box size={17}/>{form.size}・約 {form.boxes} 箱</div><button onClick={onEdit}><Edit3 size={15}/> 修改需求</button></div>
+    <PageIntro eyebrow="STEP 2 / 5" title={`找到 ${matches.length} 家符合條件的業者`} text="以下依服務區域與特殊需求篩選；推薦不代表品質認證。" />
+    <div className="summary-bar"><div><MapPin size={17}/><span>{form.fromCity}{form.fromDistrict}</span><ChevronRight size={15}/><span>{form.toCity}{form.toDistrict}</span></div><div><CalendarDays size={17}/>{form.date}</div><div><Box size={17}/>預估 {form.boxes || '未提供'} 箱</div><button onClick={onEdit}><Edit3 size={15}/> 修改需求</button></div>
     {matches.length ? <div className="company-grid">{matches.map((c, i) => <article className="company-card" key={c.id}>
       {i === 0 && <span className="recommend-tag"><Sparkles size={13}/> 條件最完整</span>}
       <div className="company-head"><div className="company-logo" style={{ background: c.color }}>{c.initials}</div><div><h2>{c.name}</h2><p className="rating"><Star size={15} fill="currentColor"/> {c.rating} <span>・{c.jobs} 次服務</span></p></div></div>
@@ -419,7 +490,6 @@ function QuoteOrganizer({ quoteText, setQuoteText, activeExample, setActiveExamp
       </div>
     </div>
     {quotes.length > 0 && <div className="saved-quotes"><div className="saved-head"><div><span className="eyebrow">已確認報價</span><h2>{quotes.length} 份報價已加入比較</h2></div><button className="primary" onClick={onCompare}>前往比較 <ArrowRight size={17}/></button></div><div className="saved-list">{quotes.map(q => <div key={q.id}><CheckCircle2 size={19}/><strong>{q.company}</strong><span>NT$ {q.total.toLocaleString()}</span><button aria-label={`編輯 ${q.company} 報價`} title="編輯報價" onClick={() => setEditingQuote(editingQuote === q.id ? null : q.id)}><Edit3 size={15}/></button><button aria-label={`刪除 ${q.company} 報價`} title="刪除報價" onClick={() => onDelete(q.id)}><Trash2 size={15}/></button>{editingQuote === q.id && <div className="inline-edit"><QuoteEditor quote={q} primaryAction={false} onCancel={() => setEditingQuote(null)} onSave={onSave}/></div>}</div>)}</div>{quotes.length === 1 && <p className="one-quote"><Info size={15}/> 再新增一份報價，就能並列比較差異。</p>}</div>}
-    {quotes.length > 0 && <div className="action-row end"><button className="secondary" onClick={onCompare}>查看目前報價</button></div>}
   </section>;
 }
 
