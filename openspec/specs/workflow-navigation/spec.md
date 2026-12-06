@@ -14,11 +14,15 @@ The system SHALL display a top-left arrow control on the inquiry page that retur
 - **THEN** the system displays vendor recommendations for the active request
 
 ### Requirement: Quote organization returns to recommendations
-The system SHALL display a top-left “返回推薦業者” control on the quote-organization page.
+The system SHALL display a top-left “返回推薦業者” control on the quote-organization page and a “新增更多報價” action that returns the user to vendor recommendations.
 
 #### Scenario: Return from quote organization
 - **WHEN** the user activates “返回推薦業者” on the quote-organization page
 - **THEN** the system displays vendor recommendations for the active request
+
+#### Scenario: Add another company's quote
+- **WHEN** the user activates “新增更多報價” on the quote-organization page
+- **THEN** the system displays vendor recommendations so the user can choose another company
 
 ### Requirement: Comparison returns to recommendations
 The system SHALL display a top-left “返回推薦業者” control on the comparison page.
@@ -38,6 +42,10 @@ The system SHALL preserve the active request's form values, selected vendor, edi
 - **WHEN** the user returns to recommendations from quote organization or comparison
 - **THEN** the active request retains all quote input and confirmed quote data
 
+#### Scenario: Add another quote after saving one
+- **WHEN** the user activates “新增更多報價” after confirming a quote
+- **THEN** recommendations open while the active request and all confirmed quotes remain available
+
 ### Requirement: History is globally accessible
 The system SHALL provide an “詢價紀錄” control in the application header that opens the history view from any workflow stage.
 
@@ -46,11 +54,23 @@ The system SHALL provide an “詢價紀錄” control in the application header
 - **THEN** the system saves the active request state and displays the history view
 
 ### Requirement: Progress and navigation have distinct roles
-The system SHALL retain the five-step progress indicator for stage context while using explicit back controls for local navigation and the history control for switching records.
+The system SHALL present the five-step progress indicator separately from clearly labeled page-level navigation controls, use it to show workflow stage context, and use the history control to switch records.
 
 #### Scenario: User views a workflow stage
 - **WHEN** any of the five workflow stages is displayed
-- **THEN** the progress indicator identifies the active stage without replacing the page's explicit back control
+- **THEN** the progress indicator identifies the active stage without replacing the page's explicit navigation control
+
+#### Scenario: User views a workflow stage on a wide screen
+- **WHEN** any of the five workflow stages is displayed on a wide screen
+- **THEN** the progress indicator appears in a left-side sidebar, identifies the active stage, connects all five step markers with one continuous vertical line, and remains visually separate from the page's explicit back control in the content area
+
+#### Scenario: User views a workflow stage on a narrow screen
+- **WHEN** any of the five workflow stages is displayed on a narrow screen
+- **THEN** the progress indicator remains visible in a compact, legible layout that does not dominate the page vertically, identifies the active stage, and remains distinct from page-level back controls
+
+#### Scenario: User returns from recommendations to edit the request
+- **WHEN** the user activates either the completed “搬家需求” progress step or the recommendations page's “修改搬家需求” control
+- **THEN** the request form is displayed and the two controls remain visually identifiable as workflow progress navigation and a page-level edit action
 
 #### Scenario: User views history
 - **WHEN** the history view is displayed
@@ -76,3 +96,14 @@ The system SHALL make the left-side MoveEasy brand logo a navigation control tha
 #### Scenario: Return home from a later workflow stage
 - **WHEN** the user activates the MoveEasy logo from a workflow stage or inquiry history
 - **THEN** the first moving-request page is displayed and the active request data remains available
+
+### Requirement: Workflow stage navigation returns the viewport to the top
+When navigation displays a different workflow stage, the system SHALL reset the viewport to the top of the page.
+
+#### Scenario: Navigate to another workflow stage
+- **WHEN** the user navigates to a different workflow stage
+- **THEN** the newly displayed page starts at the top of the viewport
+
+#### Scenario: Resume a request at its saved workflow stage
+- **WHEN** the user resumes a saved request and its workflow stage is displayed
+- **THEN** the page starts at the top of the viewport
